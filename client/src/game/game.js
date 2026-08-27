@@ -13,7 +13,9 @@ import * as Colyseus from "colyseus.js";
 
 var gameConfig = require('./../../config.json');
 
-const endpoint = (window.location.hostname === "localhost") ? `ws://localhost:${gameConfig.serverDevPort}` : `${window.location.protocol.replace("http", "ws")}//${window.location.hostname}:${gameConfig.serverDevPort}`
+const endpoint = (window.location.hostname === "localhost")
+    ? `ws://localhost:${gameConfig.serverDevPort}`
+    : `${window.location.protocol.replace("http", "ws")}//${window.location.host}`;
 
 
 /*for heroku remote deployment...to run it locally comment the code below and uncomment the code at the top
